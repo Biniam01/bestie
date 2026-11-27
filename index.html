@@ -89,7 +89,11 @@
 
   function runAway() {
     const no = document.getElementById('no');
-    // Float freely, pinned to the visible window
+    // Detach from the card so "fixed" is measured against the whole screen,
+    // not the blurred card (backdrop-filter changes the reference box).
+    if (no.parentElement !== document.body) {
+      document.body.appendChild(no);
+    }
     no.style.position = 'fixed';
     no.style.margin = '0';
 
@@ -122,6 +126,9 @@
   }
 
   function sayYes() {
+    // Remove the runaway No button if it drifted onto the page
+    const no = document.getElementById('no');
+    if (no) no.remove();
     const card = document.getElementById('card');
     card.innerHTML =
       '<div class="emoji">🫂</div>' +
