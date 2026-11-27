@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Am I the bestest friend ever? 🤗</title>
+<title>Buy me a PS5? 🎮</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
@@ -71,26 +71,25 @@
   <div class="hearts" id="hearts"></div>
 
   <div class="card" id="card">
-    <div class="emoji">🤗</div>
-    <h1 id="question">Am I the bestest friend ever?</h1>
+    <div class="emoji">🎮</div>
+    <h1 id="question">Buy me a PS5?</h1>
     <div class="buttons">
-      <button id="yes" onclick="sayYes()">Yes, obviously! 🫶</button>
+      <button id="yes" onclick="sayYes()">Yes! 🎮</button>
       <button id="no" onmouseover="runAway()" onclick="runAway()" ontouchstart="touchRun(event)">No</button>
     </div>
   </div>
 
 <script>
   const teases = [
-    "No", "After all we've been through? 🥺", "Think about it!", "Really?!",
-    "But we're together in class 📚", "Nope, wrong button 😤", "Catch me first!",
-    "Best friends don't click No 😆", "Try harder 😏", "I'll keep running, bestie!"
+    "No", "Think about it!", "Really?!", "Say Wallah 🤨", "Harammm 😤",
+    "Astagfirullah 🙄", "Fatooom you're not like this 🥺", "Wrong button 😤",
+    "You don't like me 😢", "I hate you 😭", "Stop Fatoom 😅",
+    "Catch me first! 🏃", "Just say yes already 🎮"
   ];
   let teaseIndex = 0;
 
   function runAway() {
     const no = document.getElementById('no');
-    // Detach from the card so "fixed" is measured against the whole screen,
-    // not the blurred card (backdrop-filter changes the reference box).
     if (no.parentElement !== document.body) {
       document.body.appendChild(no);
     }
@@ -102,8 +101,6 @@
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    // Stay inside the central 70% of the screen so it is ALWAYS clearly visible,
-    // never tucked into a far corner or off an edge.
     const minX = vw * 0.12;
     const maxX = vw * 0.88 - w;
     const minY = vh * 0.18;
@@ -119,21 +116,18 @@
     no.textContent = teases[teaseIndex];
   }
 
-  // For touchscreens: dodge the moment a finger touches, and don't let the tap land
   function touchRun(e) {
     e.preventDefault();
     runAway();
   }
 
   function sayYes() {
-    // Remove the runaway No button if it drifted onto the page
     const no = document.getElementById('no');
     if (no) no.remove();
     const card = document.getElementById('card');
     card.innerHTML =
-      '<div class="emoji">🫂</div>' +
-      '<h1>Knew it! Best friends forever 💛</h1>' +
-      '<p style="font-size:18px;color:#c0395b;margin-top:8px;">You\'re stuck with me now. 🤝✨</p>';
+      '<div class="emoji">🥰</div>' +
+      '<h1>My Fatooooom 💛</h1>';
     burst();
   }
 
@@ -152,7 +146,6 @@
     for (let i = 0; i < 40; i++) setTimeout(spawnHeart, i * 60);
   }
 
-  // Gentle ambient hearts from the start
   setInterval(spawnHeart, 900);
 </script>
 </body>
